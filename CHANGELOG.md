@@ -6,7 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.1.0]
+## [0.1.1] - 2026-12-11
+
+### Changed
+
+- Releases are staged on npm and published only after 2FA approval; the README documents the flow.
+
+## [0.1.0] - 2026-12-11
 
 ### Added
 
@@ -17,5 +23,6 @@ All notable changes to this project are documented here. The format follows
 - `BunestError` for configuration, compilation and output-safety failures.
 - `BuildResult` reports bundle `size` and `duration`.
 
-[Unreleased]: https://github.com/RezaNajafian/Bunest/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/RezaNajafian/Bunest/releases/tag/v0.1.0
+[Unreleased]: https://github.com/RezaNajafian/Bunest/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/RezaNajafian/Bunest/releases/tag/v0.1.1
+[0.1.0]: https://www.npmjs.com/package/bunest/v/0.1.0
