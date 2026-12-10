@@ -1,0 +1,85 @@
+{
+    "name": "bunest",
+    "version": "0.1.0",
+    "description": "A Bun-native build tool for NestJS applications",
+    "keywords": [
+        "build",
+        "bun",
+        "bundler",
+        "cli",
+        "nest",
+        "nestjs",
+        "typescript"
+    ],
+    "homepage": "https://github.com/RezaNajafian/Bunest#readme",
+    "bugs": {
+        "url": "https://github.com/RezaNajafian/Bunest/issues"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/RezaNajafian/Bunest.git"
+    },
+    "bin": {
+        "bunest": "dist/cli.js"
+    },
+    "files": [
+        "dist/*.js",
+        "dist/index.d.ts",
+        "dist/define-config.d.ts",
+        "dist/errors.d.ts",
+        "dist/types.d.ts",
+        "dist/build.d.ts",
+        "dist/watch.d.ts"
+    ],
+    "type": "module",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "scripts": {
+        "build": "bun scripts/build.ts",
+        "test:package": "bun scripts/test-package.ts",
+        "typecheck": "tsc --noEmit",
+        "lint": "oxlint .",
+        "lint:fix": "oxlint --fix .",
+        "format": "oxfmt --check .",
+        "format:fix": "oxfmt .",
+        "prepack": "bun run build"
+    },
+    "dependencies": {
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@nestjs/common": "^12.6.3",
+        "@nestjs/core": "^12.6.3",
+        "@tsconfig/bun": "^1.0.12",
+        "@types/bun": "^1.4.5",
+        "oxfmt": "^0.82.0",
+        "oxlint": "^1.97.0",
+        "oxlint-tsgolint": "^7.0.2009",
+        "reflect-metadata": "^0.2.2",
+        "rxjs": "^7.8.2",
+        "typescript": "^7.0.2"
+    },
+    "peerDependencies": {
+        "@types/bun": ">=1.4.3"
+    },
+    "peerDependenciesMeta": {
+        "@types/bun": {
+            "optional": true
+        }
+    },
+    "engines": {
+        "bun": ">=1.4.3"
+    },
+    "packageManager": "bun@1.4.5"
+}

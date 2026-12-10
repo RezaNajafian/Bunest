@@ -1,0 +1,2 @@
+# Keep LF everywhere: oxfmt enforces `endOfLine: 'lf'`.
+* text=auto eol=lf
