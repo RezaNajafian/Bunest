@@ -1,7 +1,8 @@
-# Publishes to npmjs.com with trusted publishing (OIDC): no npm token is stored,
-# and npm attaches signed provenance automatically. Register this file on
-# npmjs.com: package Settings → Trusted publishing → GitHub Actions,
-# workflow filename `release.yml`, environment `npm`.
+# Stages each release on npmjs.com with trusted publishing (OIDC): no npm token
+# is stored, and npm attaches signed provenance automatically. A maintainer then
+# approves the staged version with 2FA on npmjs.com before it goes live.
+# Registered on npmjs.com: package Settings → Trusted publishing → GitHub
+# Actions, workflow filename `release.yml`, environment `npm`.
 name: Release
 on:
     push:
@@ -30,8 +31,8 @@ jobs:
                   node-version: '24'
                   registry-url: https://registry.npmjs.org
                   package-manager-cache: false # npm: never cache in release builds.
-            - name: Ensure npm supports trusted publishing (>= 11.5.1)
-              run: npm install --global npm@^11.5.1
+            - name: Ensure npm supports staged publishing (>= 11.15.0)
+              run: npm install --global npm@^11.15.0
             - name: Verify package identity against the tag and repository
               run: |
                   set -eu
@@ -48,14 +49,15 @@ jobs:
                     failures.push(`repository.url must point to ${repository} for provenance`);
                   if (failures.length) throw new Error(failures.join('\n'));
                   JS
-            - name: Publish the tested tarball
+            - name: Stage the tested tarball for approval
               run: |
                   set -eu
                   # Pre-releases (v1.2.0-rc.1) go to the `next` dist-tag so `latest` stays stable.
                   case "$GITHUB_REF_NAME" in
-                    *-*) npm publish ./bunest.tgz --access public --tag next ;;
-                    *) npm publish ./bunest.tgz --access public ;;
+                    *-*) npm stage publish ./bunest.tgz --access public --tag next ;;
+                    *) npm stage publish ./bunest.tgz --access public ;;
                   esac
+                  echo "::notice::Staged $GITHUB_REF_NAME. Approve it with 2FA on npmjs.com to make it live."
             - name: Create the GitHub Release
               env:
                   GH_TOKEN: ${{ github.token }}

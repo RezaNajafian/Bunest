@@ -110,24 +110,24 @@ The package check (`scripts/test-package.ts`) inspects the tarball, installs it 
 
 ## Releasing
 
-Releases publish to npm from GitHub Actions with [trusted publishing](https://docs.npmjs.com/trusted-publishers): no npm token is stored, and npm attaches signed [provenance](https://docs.npmjs.com/generating-provenance-statements) linking each version to the commit and workflow that built it.
+Releases are staged on npm from GitHub Actions with [trusted publishing](https://docs.npmjs.com/trusted-publishers) and go live only after a maintainer approves them with 2FA. No npm token is stored, and npm attaches signed [provenance](https://docs.npmjs.com/generating-provenance-statements) linking each version to the commit and workflow that built it.
 
 One-time setup:
 
 1. Make the GitHub repository public. Provenance is only generated for public repositories, and `repository.url` in `package.json` must match it exactly.
-2. If the package does not exist on npm yet, publish the first version once from your machine with `npm publish --access public`. The trusted-publishing settings live on the package's page.
-3. On npmjs.com, open the package's **Settings → Trusted publishing**, choose **GitHub Actions**, and enter the repository owner, the repository name, the workflow file `release.yml` and the environment `npm`. Complete a publish through it within two days, or the configuration expires.
+2. If the package does not exist on npm yet, stage its first version from your machine with `npm stage publish --access public` (npm 11.15.0 or later), then approve it on npmjs.com.
+3. On npmjs.com, open the package's **Settings → Trusted publishing**, choose **GitHub Actions**, and enter the repository owner, the repository name, the workflow file `release.yml` and the environment `npm`. Leave **Allow npm publish** unchecked so every release needs approval. Complete a release through it within two days, or the configuration expires.
 4. Under **Settings → Publishing access**, choose **Require two-factor authentication and disallow tokens**, then revoke any automation tokens.
 5. Optionally, protect the `npm` environment in the GitHub repository settings, for example with required reviewers or tag-only deployment.
 
 For each release, update `version` in `package.json` and `CHANGELOG.md`, commit, then push a matching tag:
 
 ```sh
-git tag -a v0.1.0 -m "v0.1.0"
-git push origin v0.1.0
+git tag -a v0.1.1 -m "v0.1.1"
+git push origin v0.1.1
 ```
 
-The release workflow re-runs CI and publishes the exact tarball CI validated. It then creates a GitHub Release with that tarball attached. A pre-release tag such as `v0.2.0-rc.1` publishes under the `next` dist-tag.
+The release workflow re-runs CI, stages the exact tarball CI validated, and creates a GitHub Release with that tarball attached. Approve the staged version on npmjs.com with 2FA to make it live. A pre-release tag such as `v0.2.0-rc.1` is staged under the `next` dist-tag.
 
 ## License
 
